@@ -809,7 +809,32 @@ const sectionRef = useRef(null);
             </button>
             {uploadMessage && <p className="upload-feedback">{uploadMessage}</p>}
           </div>
-<div className="upload-panel-bottom">
+          <div className="upload-help">
+            <p className="upload-help-kicker">DON'T HAVE YOUR ANALYTICS FILE?</p>
+            <a
+              className="upload-help-button"
+              href="https://www.linkedin.com/analytics/creator/content/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GET YOUR DATA FROM LINKEDIN <span>↗</span>
+            </a>
+            <details className="upload-help-details">
+              <summary>How to export your LinkedIn analytics</summary>
+              <ol>
+                <li>Open LinkedIn on a desktop and go to your profile.</li>
+                <li>In the Analytics section, select <strong>Show all</strong>.</li>
+                <li>Open <strong>Post impressions</strong> to view content analytics, choose your date range, then select <strong>Export</strong> in the upper-right corner.</li>
+                <li>For follower data, return to Analytics, open <strong>Total followers</strong>, and use its <strong>Export</strong> option.</li>
+                <li>Return here and upload the downloaded <strong>.xlsx</strong> analytics workbook.</li>
+              </ol>
+              <a href="https://www.linkedin.com/help/linkedin/answer/a703268" target="_blank" rel="noreferrer">
+                View LinkedIn's official export instructions ↗
+              </a>
+            </details>
+            <p className="upload-help-note">The recap can only include metrics available in the workbook you export.</p>
+          </div>
+          <div className="upload-panel-bottom">
             <span>XLSX EXCEL WORKBOOK</span>
             <span>MAXIMUM 25 MB</span>
             <span>SECURE SERVER-SIDE INSPECTION</span>
@@ -846,7 +871,7 @@ const sectionRef = useRef(null);
       <footer className="footer">
         <a className="footer-brand" href="#">LINKEDIN<span>WRAPPED.</span></a>
         <span>YOUR YEAR. YOUR GROWTH. YOUR STORY.</span>
-        <span>© 2026 · BUILT BY AMIT MAVINAKATTI</span>
+        <span>© 2026–2027 Amit Mavinakatti. All rights reserved.</span>
       </footer>
     </main>
   );
@@ -905,6 +930,11 @@ function DashboardPage() {
           ))}
         </details>
       )}
+      <footer className="footer dashboard-footer">
+        <a className="footer-brand" href="/">LINKEDIN<span>WRAPPED.</span></a>
+        <span>YOUR YEAR. YOUR GROWTH. YOUR STORY.</span>
+        <span>© 2026–2027 Amit Mavinakatti. All rights reserved.</span>
+      </footer>
     </main>
   );
 }
