@@ -2056,3 +2056,77 @@ button { color: inherit; }
     transition: none !important;
   }
 }
+
+
+/* LINKEDIN ANALYTICS EXPORT HELP */
+.upload-help {
+  width: 100%;
+  max-width: 520px;
+  margin: 4px auto 22px;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid rgba(213,255,85,.22);
+  background: rgba(213,255,85,.035);
+  text-align: center;
+}
+.upload-help-kicker {
+  margin: 0 0 12px;
+  color: #c7ff59;
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+}
+.upload-help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 44px;
+  padding: 0 17px;
+  color: #eaf0e9;
+  border: 1px solid rgba(213,255,85,.55);
+  text-decoration: none;
+  font: 700 9px var(--mono);
+  letter-spacing: .08em;
+  transition: background .2s ease, color .2s ease;
+}
+.upload-help-button:hover {
+  color: #111714;
+  background: #d5ff55;
+}
+.upload-help-details {
+  margin-top: 16px;
+  color: #aab4ad;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.upload-help-details summary {
+  color: #e7eee8;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+}
+.upload-help-details ol {
+  display: grid;
+  gap: 7px;
+  padding-left: 20px;
+}
+.upload-help-details a {
+  color: #c7ff59;
+  text-decoration: none;
+}
+.upload-help-note {
+  margin: 12px 0 0;
+  color: #78877d;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.dashboard-footer { margin-top: 55px; }
+@media (max-width: 700px) {
+  .upload-help { padding: 16px 12px; }
+  .upload-help-button { width: 100%; box-sizing: border-box; }
+  .footer { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .studio-footer { align-items: flex-start; }
+}
