@@ -1,0 +1,31 @@
+﻿node_modules/
+**/node_modules/
+**/dist/
+.env
+.env.*
+!.env.example
+*.log
+*.xlsx
+*.xls
+*.zip
+*.local
+.DS_Store
+
+# Local backups and temporary inspection scripts
+*.backup
+*.bak
+*.deploy-backup
+*.cleanup-backup
+*.cover-backup
+*.cta-backup
+*.pre-lint*
+*.react-preview-backup
+*.music-backup*
+*.lint-backup*
+inspect-*.mjs
+
+# Never commit local backups or inspection utilities
+*backup*
+*.bak
+*.deploy-backup
+*.mjs
