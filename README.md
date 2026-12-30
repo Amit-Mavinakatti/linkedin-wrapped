@@ -1,128 +1,156 @@
 
 <div align="center">
 
+<sub>Copyright © 2026 Amit Mavinakatti. All Rights Reserved.</sub>
+
+<sub>Created, owned and maintained by <strong>Amit Mavinakatti</strong>.</sub>
+
+<br/>
+
 # LINKEDIN WRAPPED
 
 ### Your year. Your growth. Your story.
 
-**Turn your LinkedIn journey into a story worth sharing.**
+**Transform your LinkedIn journey into a story worth sharing.**
 
-A personalised LinkedIn analytics and storytelling experience that transforms your annual performance data into beautifully designed, interactive and downloadable Wrapped stories.
+A personalised LinkedIn analytics and storytelling experience that transforms your LinkedIn performance data into beautifully designed, interactive and downloadable year-in-review stories.
 
-<br />
+<br/>
 
-[**🚀 Open Live App**](https://linkedin-wrapped-self.vercel.app) · [**GitHub Repository**](https://github.com/Amit-Mavinakatti/linkedin-wrapped)
+[**Live Application**](https://linkedin-wrapped-self.vercel.app) · [**GitHub Repository**](https://github.com/Amit-Mavinakatti/linkedin-wrapped)
 
-<br />
+[Email](mailto:amitmavinakatti1@gmail.com) · [LinkedIn](https://www.linkedin.com/in/amitmd8/) · [GitHub](https://github.com/Amit-Mavinakatti)
+
+<br/>
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Status](https://img.shields.io/badge/Status-Live-success?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Deployment](https://img.shields.io/badge/Deployment-Live-success?style=flat-square)
 
 </div>
 
 ---
 
-## ✨ Overview
+## Overview
 
 Your LinkedIn journey is more than a collection of numbers.
 
-Every post, impression, engagement, new connection and milestone contributes to a story worth remembering.
+Every post you publish, every conversation you start, every person you reach and every milestone you achieve contributes to a story worth remembering.
 
-**LinkedIn Wrapped** turns your LinkedIn analytics export into a personalised year-in-review experience.
+**LinkedIn Wrapped** transforms your LinkedIn analytics export into a personalised year-in-review experience.
 
-Upload your LinkedIn analytics workbook, explore your performance, customise your story and export it in formats designed for sharing.
+Upload your LinkedIn analytics workbook, explore your performance, customise your story and export your creation in formats designed for sharing.
 
-Whether you're a student, content creator, professional or an active member of the LinkedIn community, LinkedIn Wrapped gives you a creative way to look back at your year.
+Whether you are a student, content creator, working professional or an active member of the LinkedIn community, LinkedIn Wrapped gives you a creative way to look back at your year.
 
 > Not another analytics dashboard. A story about your year.
 
-## 🚀 Live Experience
+## Live Experience
 
 <div align="center">
 
-### Create your own LinkedIn Wrapped
+### Create Your Own LinkedIn Wrapped
 
-[![Open LinkedIn Wrapped](https://img.shields.io/badge/CREATE_YOUR_WRAPPED-Visit_Live_App-9B7CFF?style=for-the-badge)](https://linkedin-wrapped-self.vercel.app)
+[![Create Your Wrapped](https://img.shields.io/badge/CREATE_YOUR_WRAPPED-Open_Application-9277FF?style=for-the-badge)](https://linkedin-wrapped-self.vercel.app)
+
+**Live Application:**  
+https://linkedin-wrapped-self.vercel.app
 
 </div>
 
-**Experience the complete workflow:**
+### How It Works
 
 1. Upload your LinkedIn analytics `.xlsx` workbook.
 2. Let the analytics engine process your data.
-3. Explore your performance insights.
+3. Explore your LinkedIn performance insights.
 4. Personalise your Wrapped story.
-5. Preview and customise the story scenes.
+5. Preview and customise individual story scenes.
 6. Export your creation and share it with your network.
 
-## 🎨 Features
+---
 
-### 📊 LinkedIn Analytics Processing
+## Product Features
 
-Transform exported LinkedIn data into meaningful performance insights.
+### 1. LinkedIn Analytics Processing
 
-- Total impressions and engagements.
-- Engagement rate calculation.
-- Follower and new-follower metrics.
+Transform your exported LinkedIn data into meaningful performance insights.
+
+Key analytics include:
+
+- Total impressions.
+- Total engagements.
+- Engagement rate.
+- Follower growth.
+- New followers.
 - Daily performance trends.
 - Peak engagement day.
-- Top-performing posts by engagements.
+- Top-performing posts by engagement.
 - Top-performing posts by impressions.
 - Audience and content demographics when available.
 - Workbook worksheet and data inspection.
 
-### 🎬 Personalised Story Studio
+The analytics engine processes the uploaded workbook and converts supported data into structured insights for the storytelling experience.
 
-A dedicated creative workspace to turn analytics into a visual story.
+### 2. Personalised Story Studio
 
-- Personalise your name and headline.
-- Select which metrics appear in your story.
-- Customise the story structure.
-- Preview individual story scenes.
-- Switch between multiple visual themes.
-- Review the final composition before exporting.
+A dedicated creative workspace that turns analytics into a visual story.
 
-### 🎨 Four Visual Themes
+Features include:
 
-Choose an art direction that matches your personality.
+- Personalised name and headline.
+- Customisable metric selection.
+- Configurable story sections.
+- Interactive story previews.
+- Multiple visual themes.
+- Story scene customisation.
+- Export-ready story composition.
+
+### 3. Four Visual Themes
+
+Choose a visual direction that matches your personality and storytelling preferences.
 
 | Theme | Visual direction |
 |---|---|
-| Editorial | Layered art direction |
-| Midnight | Cinematic atmosphere |
-| Minimal | Quiet sophistication |
-| Electric | Expressive energy |
+| Editorial | Layered and expressive visual storytelling |
+| Midnight | Cinematic dark aesthetics |
+| Minimal | Clean and sophisticated presentation |
+| Electric | Bold and energetic visual design |
 
-### 📦 Multiple Export Formats
+### 4. Multiple Export Formats
 
-Your story should be easy to share.
+Your story should be easy to download, share and revisit.
 
-| Format | Output |
+| Export format | Description |
 |---|---|
 | PNG Carousel | Six-slide high-resolution image package |
-| Cover PNG | Individual high-resolution cover |
-| Animated GIF | Looping animated story |
-| Video | MP4 / WebM, depending on browser support |
+| Cover PNG | Individual high-resolution cover image |
+| Animated GIF | Animated storytelling experience |
+| Video | MP4 / WebM export, depending on browser support |
 
 Exports are generated from the selected story configuration.
 
-### 🔗 Built for Sharing
+### 5. Built for Sharing
 
-- Generate a LinkedIn-ready caption.
-- Copy your caption directly from the studio.
+LinkedIn Wrapped is designed around the idea of sharing personal achievements and experiences.
+
+- Generate LinkedIn-ready captions.
+- Copy captions directly from the studio.
 - Open the LinkedIn post composer.
-- Download your story and share it with your network.
-- Website branding is included on the cover of generated stories.
+- Download and share generated stories.
+- Permanent website branding on the story cover.
+
+Every shared creation can help introduce more people to LinkedIn Wrapped.
 
 ---
 
-## 🖥️ Product Architecture
+## Product Architecture
 
-LinkedIn Wrapped uses a separate frontend and backend architecture.
+LinkedIn Wrapped follows a separate frontend and backend architecture.
+
+### Architecture Diagram
 
 ```mermaid
 flowchart TD
@@ -138,43 +166,49 @@ flowchart TD
     I --> J["PNG Carousel"]
     I --> K["Animated GIF"]
     I --> L["MP4 / WebM Video"]
-    J --> M["Download & Share"]
+    J --> M["Download and Share"]
     K --> M
     L --> M
 ```
 
-### Frontend
+### Frontend Architecture
 
-The React application handles:
+The frontend is responsible for the complete user-facing experience.
 
-- User interface and navigation.
-- Workbook upload workflow.
-- Analytics presentation.
-- Story customisation.
-- Scene previews.
-- Client-side rendering and exports.
+Core responsibilities:
 
-### Backend
+- Application interface and navigation.
+- Analytics workbook upload workflow.
+- Analytics presentation and visualisation.
+- Story configuration and customisation.
+- Story scene generation and previews.
+- Client-side rendering.
+- Image, GIF and video exports.
 
-The Express API handles:
+### Backend Architecture
+
+The backend provides the analytics processing functionality.
+
+Core responsibilities:
 
 - Excel workbook upload.
 - Workbook parsing and normalisation.
 - Worksheet processing.
 - Analytics calculations.
 - Structured JSON responses.
+- API request handling and validation.
 
-### Deployment
+### Deployment Architecture
 
 | Component | Platform |
 |---|---|
-| Frontend | Vercel |
+| Frontend application | Vercel |
 | Backend API | Render |
 | Source code | GitHub |
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
@@ -206,7 +240,7 @@ The Express API handles:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 linkedin-wrapped/
@@ -240,21 +274,21 @@ linkedin-wrapped/
 
 ---
 
-## ⚙️ Getting Started
+## Getting Started
 
-Want to explore or run LinkedIn Wrapped locally?
+Want to explore the project or run LinkedIn Wrapped locally?
 
-Follow these steps.
+Follow these instructions.
 
 ### Prerequisites
 
 Make sure you have installed:
 
-- [Node.js](https://nodejs.org/) (Node.js 22 LTS recommended)
+- [Node.js](https://nodejs.org/)
 - npm
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Amit-Mavinakatti/linkedin-wrapped.git
@@ -262,9 +296,9 @@ git clone https://github.com/Amit-Mavinakatti/linkedin-wrapped.git
 cd linkedin-wrapped
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
-Install the root, frontend and backend dependencies.
+Install the dependencies for the root project, frontend and backend.
 
 ```bash
 npm install
@@ -274,7 +308,7 @@ npm install --prefix client
 npm install --prefix server
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
 Create a `.env` file inside the `server` directory.
 
@@ -289,30 +323,26 @@ Create a `.env` file inside the `client` directory.
 VITE_API_URL=http://localhost:5000
 ```
 
-For production, configure the corresponding environment variables in your hosting platforms.
+For production deployments, configure the corresponding environment variables in your hosting platforms.
 
-### 4. Start the application
+### 4. Start the Application
 
-**Option A — Run frontend and backend together**
+Run the frontend and backend using the development scripts configured in the root `package.json`, or start the services separately.
 
-From the root directory:
+**Backend:**
 
 ```bash
+cd server
 npm run dev
 ```
 
-**Option B — Run services separately**
+**Frontend:**
 
-Terminal 1 — Backend:
-
-```bash
-npm run dev:server
-```
-
-Terminal 2 — Frontend:
+Open another terminal:
 
 ```bash
-npm run dev:client
+cd client
+npm run dev
 ```
 
 The frontend will be available at:
@@ -327,13 +357,15 @@ The backend runs at:
 http://localhost:5000
 ```
 
-### 5. Build the frontend
+### 5. Build the Frontend
+
+From the project root:
 
 ```bash
 npm run build --prefix client
 ```
 
-### 6. Run lint checks
+### 6. Run Lint Checks
 
 ```bash
 npm run lint --prefix client
@@ -341,9 +373,9 @@ npm run lint --prefix client
 
 ---
 
-## 🔌 API Reference
+## API Reference
 
-The backend exposes the following endpoints.
+The backend exposes API endpoints for application health monitoring and analytics processing.
 
 ### Health Check
 
@@ -351,16 +383,7 @@ The backend exposes the following endpoints.
 GET /api/health
 ```
 
-Checks whether the API is running.
-
-Example response:
-
-```json
-{
-  "success": true,
-  "message": "LinkedIn Wrapped API is running!"
-}
-```
+Checks whether the backend API is running.
 
 ### Upload Analytics Workbook
 
@@ -376,43 +399,45 @@ Uploads and processes a LinkedIn analytics Excel workbook.
 |---|---|---|
 | `file` | `.xlsx` | LinkedIn analytics workbook |
 
-Successful requests return structured analytics, workbook information and worksheet previews.
-
 **Upload constraints:**
 
-- Excel `.xlsx` format only.
+- Excel `.xlsx` format.
 - Maximum upload size: 25 MB.
 - Workbook worksheet limit: 100.
 
----
-
-## 🔐 Data Handling & Privacy
-
-Your LinkedIn analytics can contain personal and professional information. Data handling matters.
-
-- Workbook uploads are processed by the backend in memory.
-- The upload implementation uses memory-based file storage.
-- The application does not currently configure a persistent database for uploaded workbooks.
-- Uploads are restricted by file type and size.
-- The API uses Helmet security headers and configured CORS origins.
-
-**Important:** Your workbook is sent to the deployed backend for processing. Do not upload information you are not comfortable submitting to the service. Review the current deployment and data-handling implementation before using sensitive exports.
+Successful requests return structured analytics and workbook information.
 
 ---
 
-## ☁️ Deployment
+## Data Handling and Privacy
 
-LinkedIn Wrapped uses two separate deployment services.
+LinkedIn analytics workbooks may contain personal and professional information. Data handling is an important consideration.
+
+The current application implementation includes:
+
+- Memory-based file upload processing.
+- Workbook parsing and analytics processing.
+- File type and upload size restrictions.
+- Security headers through Helmet.
+- Configured cross-origin request handling.
+
+The backend does not currently configure a persistent database for uploaded workbooks.
+
+**Important:** Uploaded workbooks are sent to the deployed backend for processing. Do not upload information you are not comfortable submitting to the service. Review the application's current data-handling implementation before using sensitive exports.
+
+---
+
+## Deployment
+
+LinkedIn Wrapped uses separate deployment services for its frontend and backend.
 
 ### Frontend — Vercel
 
-Production URL:
+**Production URL:**
 
 https://linkedin-wrapped-self.vercel.app
 
-Configuration:
-
-| Setting | Value |
+| Configuration | Value |
 |---|---|
 | Root directory | `client` |
 | Framework | Vite |
@@ -422,13 +447,11 @@ Configuration:
 
 ### Backend — Render
 
-Production API:
+**Production API:**
 
 https://linkedin-wrapped-api.onrender.com
 
-Configuration:
-
-| Setting | Value |
+| Configuration | Value |
 |---|---|
 | Root directory | `server` |
 | Build command | `npm install` |
@@ -439,36 +462,67 @@ The `CLIENT_URL` environment variable should contain the production frontend ori
 
 ---
 
-## 🗺️ Development Roadmap
+## Development Roadmap
 
 LinkedIn Wrapped is an evolving project.
 
-The following are potential areas for continued development, not claims of existing functionality.
+Potential areas for future development include:
 
 - [ ] Expand analytics insights and storytelling.
 - [ ] Improve the mobile creation experience.
-- [ ] Add more visual themes and creative layouts.
+- [ ] Introduce additional visual themes and creative layouts.
 - [ ] Further optimise export performance and file sizes.
 - [ ] Expand accessibility and usability.
 - [ ] Add automated tests for analytics and export workflows.
-- [ ] Improve documentation and developer onboarding.
+- [ ] Improve developer documentation and onboarding.
 
 ---
 
-## 👨‍💻 Creator
+## Creator and Ownership
 
 <div align="center">
 
 ### Amit Mavinakatti
 
-Computer Science Student · Developer · Creator
+**Computer Science Student | Developer | Content Creator**
 
 Building products that combine technology, creativity and meaningful user experiences.
 
+<br/>
+
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/amitmd8/)
+
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/Amit-Mavinakatti)
 
+[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:amitmavinakatti1@gmail.com)
+
+<br/>
+
+**Project:** LinkedIn Wrapped
+
+**Created and maintained by:** Amit Mavinakatti
+
+**Contact:** amitmavinakatti1@gmail.com
+
 </div>
+
+---
+
+## Copyright and Usage
+
+Copyright © 2026 Amit Mavinakatti. All Rights Reserved.
+
+LinkedIn Wrapped is an independently developed software project owned and maintained by Amit Mavinakatti.
+
+Unless otherwise specified, the project's source code, original designs, branding and other original materials are protected by applicable copyright laws.
+
+No license is currently granted for redistribution, modification or commercial use of this project. Please contact the project owner for permission regarding usage beyond applicable legal exceptions.
+
+For permissions, collaborations, feedback or enquiries:
+
+**Email:** [amitmavinakatti1@gmail.com](mailto:amitmavinakatti1@gmail.com)
+
+**LinkedIn:** [linkedin.com/in/amitmd8](https://www.linkedin.com/in/amitmd8/)
 
 ---
 
@@ -476,8 +530,12 @@ Building products that combine technology, creativity and meaningful user experi
 
 **Made to celebrate the stories behind the statistics.**
 
-If you create your Wrapped, share it with your network and tag the project.
+<br/>
 
-[**Create Your LinkedIn Wrapped →**](https://linkedin-wrapped-self.vercel.app)
+[**Create Your LinkedIn Wrapped**](https://linkedin-wrapped-self.vercel.app)
+
+<br/>
+
+Copyright © 2026 Amit Mavinakatti. All Rights Reserved.
 
 </div>
