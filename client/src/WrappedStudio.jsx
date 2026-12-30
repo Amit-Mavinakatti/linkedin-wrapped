@@ -389,6 +389,7 @@ function toggleMetric(id) {
       <footer className="studio-footer">
         <span>YOUR YEAR. YOUR GROWTH. YOUR STORY.</span>
         <span>Created by <a href="https://www.linkedin.com/in/amitmd8/" target="_blank" rel="noreferrer">Amit Mavinakatti</a></span>
+        <span>© 2026–2027 Amit Mavinakatti. All rights reserved.</span>
       </footer>
     </main>
   );
