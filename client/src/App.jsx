@@ -823,16 +823,16 @@ const sectionRef = useRef(null);
               <summary>How to export your LinkedIn analytics</summary>
               <ol>
                 <li>Open LinkedIn on a desktop and go to your profile.</li>
-                <li>In the Analytics section, select <strong>Show all</strong>.</li>
-                <li>Open <strong>Post impressions</strong> to view content analytics, choose your date range, then select <strong>Export</strong> in the upper-right corner.</li>
-                <li>For follower data, return to Analytics, open <strong>Total followers</strong>, and use its <strong>Export</strong> option.</li>
-                <li>Return here and upload the downloaded <strong>.xlsx</strong> analytics workbook.</li>
+                <li>In the Analytics section, select <strong>Show all analytics</strong>.</li>
+                <li>Open <strong>Post impressions</strong>, choose a date range covering 2026, then select <strong>Export</strong> in the upper-right corner.</li>
+                <li>Download the analytics as an <strong>.xlsx</strong> workbook.</li>
+                <li>Return here and upload that workbook. This uploader accepts one workbook per upload; it does not merge separate exports.</li>
               </ol>
               <a href="https://www.linkedin.com/help/linkedin/answer/a703268" target="_blank" rel="noreferrer">
                 View LinkedIn's official export instructions ↗
               </a>
             </details>
-            <p className="upload-help-note">The recap can only include metrics available in the workbook you export.</p>
+            <p className="upload-help-note">Your recap includes only the metrics and worksheets present in the workbook you upload. If LinkedIn provides separate Posts and Audience exports, this upload flow does not combine them.</p>
           </div>
           <div className="upload-panel-bottom">
             <span>XLSX EXCEL WORKBOOK</span>
