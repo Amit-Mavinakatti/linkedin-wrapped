@@ -1,11 +1,6 @@
 
 <div align="center">
 
-<sub>Copyright © 2026 Amit Mavinakatti. All Rights Reserved.</sub>
-
-<sub>Created, owned and maintained by <strong>Amit Mavinakatti</strong>.</sub>
-
-<br/>
 
 # LINKEDIN WRAPPED
 
@@ -14,6 +9,13 @@
 **Transform your LinkedIn journey into a story worth sharing.**
 
 A personalised LinkedIn analytics and storytelling experience that transforms your LinkedIn performance data into beautifully designed, interactive and downloadable year-in-review stories.
+
+<sub>Copyright © 2026 Amit Mavinakatti. All Rights Reserved.</sub>
+
+<sub>Created, owned and maintained by <strong>Amit Mavinakatti</strong>.</sub>
+
+
+
 
 <br/>
 
