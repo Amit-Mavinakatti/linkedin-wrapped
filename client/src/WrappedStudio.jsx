@@ -66,8 +66,7 @@ export default function WrappedStudioPage() {
 
   const [name, setName] = useState("");
   const [headline, setHeadline] = useState("A year of creating, connecting and growing.");
-  const [showWebsiteCta, setShowWebsiteCta] = useState(true);
-  const [websiteUrl, setWebsiteUrl] = useState("your-website-url.com");
+
   const [template, setTemplate] = useState("editorial");
   const [metrics, setMetrics] = useState(["impressions", "engagements", "followers", "newFollowers", "rate"]);
   const [sections, setSections] = useState(["intro", "metrics", "highlight", "closing"]);
@@ -106,9 +105,9 @@ export default function WrappedStudioPage() {
     template,
     metrics,
     sections,
-    showWebsiteCta,
-    websiteUrl
-  }), [name, headline, template, metrics, sections, showWebsiteCta, websiteUrl]);
+    showWebsiteCta: true,
+    websiteUrl: "https://linkedin-wrapped-self.vercel.app"
+  }), [name, headline, template, metrics, sections]);
 
   const scenes = useMemo(
     () => getStoryScenes(data, settings),
@@ -255,14 +254,7 @@ function toggleMetric(id) {
             <label className="editor-label">YOUR HEADLINE</label>
             <textarea className="editor-input editor-textarea" value={headline} onChange={e => setHeadline(e.target.value)} maxLength={100} />
 
-            <div className="editor-website-cta">
-              <label className="editor-check">
-                <input type="checkbox" checked={showWebsiteCta} onChange={e => setShowWebsiteCta(e.target.checked)} />
-                <span><strong>Show website CTA</strong><small>Displayed at the bottom of your cover.</small></span>
-              </label>
-              <label className="editor-label">YOUR WEBSITE URL</label>
-              <input className="editor-input" value={websiteUrl} onChange={e => setWebsiteUrl(e.target.value)} placeholder="your-website-url.com" maxLength={100} disabled={!showWebsiteCta} />
-            </div>
+
           </section>
 
           <section className="editor-panel">

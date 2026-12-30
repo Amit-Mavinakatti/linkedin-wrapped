@@ -499,10 +499,8 @@ function drawCover(ctx, data, settings, t, p, time) {
 
   smallLabel(ctx, "ONE YEAR. COUNTLESS CONNECTIONS. YOUR STORY.", 600, 1390, t.muted, 13);
 
-  if (settings.showWebsiteCta) {
-    const website = String(settings.websiteUrl || "your-website-url.com").trim();
-    fitText(ctx, `TRY YOURS AT  /  ${website}`, 80, 1450, 1040, 16, t.accent, 700, 11);
-  }
+  const website = "https://linkedin-wrapped-self.vercel.app";
+  fitText(ctx, `TRY YOURS AT  /  ${website}`, 80, 1450, 1040, 16, t.accent, 700, 11);
 
   ctx.restore();
 }

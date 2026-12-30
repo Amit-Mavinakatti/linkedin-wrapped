@@ -133,12 +133,10 @@ function Cover({ data, settings }) {
         <span>YOUR STORY.</span>
       </div>
 
-      {settings.showWebsiteCta && (
-        <div className="rs-cover-website">
-          <span>TRY YOURS AT</span>
-          <strong>{settings.websiteUrl || "your-website-url.com"}</strong>
-        </div>
-      )}
+      <div className="rs-cover-website">
+        <span>TRY YOURS AT</span>
+        <strong>https://linkedin-wrapped-self.vercel.app</strong>
+      </div>
     </div>
   );
 }
