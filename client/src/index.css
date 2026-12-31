@@ -34,6 +34,10 @@ button { color: inherit; }
 
 .topbar { height: 86px; padding: 0 6.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
 .brand { display: flex; align-items: center; gap: 11px; font: 700 12px var(--display); letter-spacing: .08em; }
+.brand-wordmark { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+.brand-wordmark-line { display: inline-flex; align-items: center; gap: 6px; }
+.linkedin-brand-mark { display: inline-block; width: 1.35em; height: 1.35em; flex: 0 0 auto; vertical-align: middle; }
+
 .brand-light { color: var(--muted); font-weight: 400; }
 .brand-symbol { width: 35px; height: 35px; display: grid; place-items: center; background: var(--lime); color: #080a0b; font: 700 13px var(--display); transform: rotate(-7deg); }
 .brand-symbol span { color: #315a12; }
@@ -173,7 +177,10 @@ button { color: inherit; }
 .creator-side strong { font: 700 75px var(--display); color: #27312b; }
 
 .footer { min-height: 95px; border-top: 1px solid var(--line); padding: 25px 6.2%; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #77817b; font: 8px var(--mono); letter-spacing: .1em; }
-.footer-brand { font: 700 13px var(--display); color: var(--white); }
+.footer-brand { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--display); color: var(--white); text-decoration: none; }
+.footer-wordmark { display: inline-flex; gap: 4px; }
+.footer-wordmark > span { color: var(--lime); }
+.footer-brand .linkedin-brand-mark { width: 19px; height: 19px; }
 .footer-brand span { color: var(--lime); }
 
 @keyframes riseIn { from { opacity: 0; transform: translateY(35px); } to { opacity: 1; transform: translateY(0); } }
@@ -1366,6 +1373,7 @@ button { color: inherit; }
   font-weight: 800;
   letter-spacing: 2px;
 }
+.studio-linkedin-mark { width: 20px; height: 20px; flex: 0 0 auto; }
 .studio-year, .studio-eyebrow, .studio-preview-top, .studio-footer {
   color: #8d9b91;
   font-size: 11px;
