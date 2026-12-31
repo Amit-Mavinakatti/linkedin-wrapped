@@ -1,4 +1,5 @@
 import { zipSync } from "fflate";
+import { toCanvas } from "html-to-image";
 
 const W = 1200;
 const H = 1500;
@@ -877,243 +878,148 @@ export function drawStoryScene(
   ctx.restore();
 }
 
-export async function exportImageCarousel(data, settings) {
-  const scenes = getStoryScenes(data, settings);
-  const files = {};
 
+async function captureStoryScenes(sceneNodes, scenes) {
+  if (!Array.isArray(sceneNodes) || sceneNodes.length !== scenes.length || sceneNodes.some(node => !node)) {
+    throw new Error("The preview scenes are not ready. Please wait a moment and try again.");
+  }
+  await document.fonts.ready;
+  const captured = [];
+  for (const node of sceneNodes) {
+    const story = node.querySelector(".react-story") || node;
+    captured.push(await toCanvas(story, {
+      width: 1200, height: 1500, pixelRatio: 1, cacheBust: true,
+      skipAutoScale: true,
+      style: { width: "1200px", height: "1500px", animation: "none", transform: "none" }
+    }));
+  }
+  return captured;
+}
+
+function paintSceneFrame(ctx, width, height, images, time, perScene = 3.6, transition = 0.65) {
+  const index = Math.min(images.length - 1, Math.floor(time / perScene));
+  const local = time - index * perScene;
+  ctx.clearRect(0, 0, width, height);
+  ctx.drawImage(images[index], 0, 0, width, height);
+  if (index > 0 && local < transition) {
+    ctx.save();
+    ctx.globalAlpha = 1 - Math.max(0, Math.min(1, local / transition));
+    ctx.drawImage(images[index - 1], 0, 0, width, height);
+    ctx.restore();
+  }
+}
+
+export async function exportImageCarousel(data, settings, sceneNodes) {
+  const scenes = getStoryScenes(data, settings);
+  const images = await captureStoryScenes(sceneNodes, scenes);
+  const files = {};
   for (let i = 0; i < scenes.length; i++) {
     const canvas = document.createElement("canvas");
-    canvas.width = 1800;
-    canvas.height = 2250;
-
+    canvas.width = 1800; canvas.height = 2250;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Your browser could not create an image canvas.");
-
-    drawStoryScene(ctx, canvas.width, canvas.height,
-      scenes[i], data, settings, 1, 0, i, scenes.length);
-
+    ctx.drawImage(images[i], 0, 0, canvas.width, canvas.height);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
     if (!blob) throw new Error(`Could not render slide ${i + 1}.`);
-
-    files[`slide-${String(i + 1).padStart(2, "0")}-${scenes[i]}.png`] =
-      new Uint8Array(await blob.arrayBuffer());
+    files[`slide-${String(i + 1).padStart(2, "0")}-${scenes[i]}.png`] = new Uint8Array(await blob.arrayBuffer());
   }
-
   return new Blob([zipSync(files, { level: 6 })], { type: "application/zip" });
 }
 
-export async function exportCoverPng(data, settings) {
+export async function exportCoverPng(data, settings, sceneNode) {
+  const images = await captureStoryScenes([sceneNode], ["cover"]);
   const canvas = document.createElement("canvas");
-  canvas.width = 2400;
-  canvas.height = 3000;
-
+  canvas.width = 2400; canvas.height = 3000;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Your browser could not create an image canvas.");
-
-  drawStoryScene(ctx, canvas.width, canvas.height, "cover", data, settings);
+  ctx.drawImage(images[0], 0, 0, canvas.width, canvas.height);
   return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
 }
 
-function drawTimelineFrame(ctx, width, height, time, scenes, data, settings) {
-  const perScene = 3.6;
-  const transition = 0.65;
-  const index = Math.min(scenes.length - 1, Math.floor(time / perScene));
-  const local = time - index * perScene;
-  const progress = clamp(local / (perScene - transition));
-
-  if (index > 0 && local < transition) {
-    drawStoryScene(ctx, width, height, scenes[index - 1], data, settings,
-      1, time, index - 1, scenes.length);
-
-    ctx.save();
-    ctx.globalAlpha = ease(local / transition);
-    drawStoryScene(ctx, width, height, scenes[index], data, settings,
-      progress, time, index, scenes.length);
-    ctx.restore();
-  } else {
-    drawStoryScene(ctx, width, height, scenes[index], data, settings,
-      progress, time, index, scenes.length);
-  }
-}
-
-export async function exportAnimatedGif(data, settings) {
+export async function exportAnimatedGif(data, settings, sceneNodes) {
   const mod = await import("gifenc");
   const api = mod.default || mod["module.exports"] || mod;
   const { GIFEncoder, quantize, applyPalette } = api;
-
-  if (!GIFEncoder || !quantize || !applyPalette) {
-    throw new Error("GIF encoder API could not be loaded.");
-  }
-
+  if (!GIFEncoder || !quantize || !applyPalette) throw new Error("GIF encoder API could not be loaded.");
   const scenes = getStoryScenes(data, settings);
-  const width = 540;
-  const height = 675;
-  const fps = 6;
-  const perScene = 3.6;
-  const duration = scenes.length * perScene;
-  const frameCount = Math.ceil(duration * fps);
-
+  const images = await captureStoryScenes(sceneNodes, scenes);
+  const width = 540, height = 675, fps = 6, perScene = 3.6;
+  const frameCount = Math.ceil(scenes.length * perScene * fps);
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-
+  canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("Your browser could not create an animation canvas.");
-
   const gif = GIFEncoder();
   let palette = null;
-
   for (let frame = 0; frame < frameCount; frame++) {
-    const time = frame / fps;
-    drawTimelineFrame(ctx, width, height, time, scenes, data, settings);
-
+    paintSceneFrame(ctx, width, height, images, frame / fps, perScene);
     const pixels = ctx.getImageData(0, 0, width, height).data;
     if (!palette) palette = quantize(pixels, 192);
-
-    const indexed = applyPalette(pixels, palette);
-    gif.writeFrame(indexed, width, height, {
-      palette,
-      delay: 1000 / fps,
-      repeat: 0
-    });
+    gif.writeFrame(applyPalette(pixels, palette), width, height, { palette, delay: 1000 / fps, repeat: 0 });
   }
-
   gif.finish();
   return new Blob([gif.bytes()], { type: "image/gif" });
 }
 
-export async function exportStoryVideo(data, settings, onProgress = () => {}) {
-  if (!HTMLCanvasElement.prototype.captureStream || !window.MediaRecorder) {
-    throw new Error("Video recording is not supported by this browser.");
-  }
-
+export async function exportStoryVideo(data, settings, onProgress = () => {}, sceneNodes) {
+  if (!HTMLCanvasElement.prototype.captureStream || !window.MediaRecorder) throw new Error("Video recording is not supported by this browser.");
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) {
-    throw new Error("Background music is not supported by this browser.");
-  }
-
+  if (!AudioContextClass) throw new Error("Background music is not supported by this browser.");
   const scenes = getStoryScenes(data, settings);
-  const width = 1080;
-  const height = 1350;
-  const perScene = 3.6;
-  const duration = scenes.length * perScene;
-
+  const images = await captureStoryScenes(sceneNodes, scenes);
+  const width = 1080, height = 1350, perScene = 3.6, duration = scenes.length * perScene;
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-
+  canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Your browser could not create a video canvas.");
-
-  let audioContext;
-  let source;
-  let stream;
-  let recorder;
-
+  let audioContext, source, stream, recorder;
   try {
     const response = await fetch("/audio/wrapped-theme.mp3");
-    if (!response.ok) {
-      throw new Error("Could not load the background music file.");
-    }
-
-    const audioBytes = await response.arrayBuffer();
-
+    if (!response.ok) throw new Error("Could not load the background music file.");
     audioContext = new AudioContextClass();
     await audioContext.resume();
-
-    const audioBuffer = await audioContext.decodeAudioData(audioBytes);
+    const audioBuffer = await audioContext.decodeAudioData(await response.arrayBuffer());
     const audioDestination = audioContext.createMediaStreamDestination();
-
     source = audioContext.createBufferSource();
-    source.buffer = audioBuffer;
-    source.loop = true;
-    source.loopStart = 20;
-
-    const gain = audioContext.createGain();
-    gain.gain.value = 0.18;
-
-    source.connect(gain);
-    gain.connect(audioDestination);
-
+    source.buffer = audioBuffer; source.loop = true; source.loopStart = 20;
+    const gain = audioContext.createGain(); gain.gain.value = 0.18;
+    source.connect(gain); gain.connect(audioDestination);
     const audioStart = audioContext.currentTime + 0.05;
     gain.gain.setValueAtTime(0.18, audioStart);
     gain.gain.setValueAtTime(0.18, audioStart + duration - 2.5);
     gain.gain.linearRampToValueAtTime(0, audioStart + duration);
-
     stream = canvas.captureStream(30);
     stream.addTrack(audioDestination.stream.getAudioTracks()[0]);
-
-    const candidates = [
-      "video/mp4;codecs=h264",
-      "video/webm;codecs=vp9",
-      "video/webm;codecs=vp8",
-      "video/webm"
-    ];
-
+    const candidates = ["video/mp4;codecs=h264", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
     const mime = candidates.find(type => MediaRecorder.isTypeSupported(type));
     if (!mime) throw new Error("No supported video format was found.");
-
     const extension = mime.startsWith("video/mp4") ? "mp4" : "webm";
-
-    recorder = new MediaRecorder(stream, {
-      mimeType: mime,
-      videoBitsPerSecond: 10_000_000
-    });
-
+    recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 10000000 });
     const chunks = [];
-    recorder.ondataavailable = event => {
-      if (event.data.size) chunks.push(event.data);
-    };
-
+    recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
     const stopped = new Promise((resolve, reject) => {
       recorder.onstop = resolve;
       recorder.onerror = () => reject(new Error("Video recording failed."));
     });
-
-    source.start(audioStart, 20);
-    recorder.start(250);
-
+    source.start(audioStart, 20); recorder.start(250);
     const started = performance.now();
-
     await new Promise((resolve, reject) => {
       function render(now) {
         try {
           const time = Math.min((now - started) / 1000, duration);
-          drawTimelineFrame(ctx, width, height, time, scenes, data, settings);
-          onProgress(Math.round((time / duration) * 100));
-
-          if (time < duration) requestAnimationFrame(render);
-          else resolve();
-        } catch (error) {
-          reject(error);
-        }
+          paintSceneFrame(ctx, width, height, images, time, perScene);
+          onProgress(Math.round(time / duration * 100));
+          if (time < duration) requestAnimationFrame(render); else resolve();
+        } catch (error) { reject(error); }
       }
-
       requestAnimationFrame(render);
     });
-
-    recorder.stop();
-    await stopped;
-
-    return {
-      blob: new Blob(chunks, { type: mime }),
-      extension
-    };
+    recorder.stop(); await stopped;
+    return { blob: new Blob(chunks, { type: mime }), extension };
   } finally {
-    if (recorder && recorder.state !== "inactive") {
-      recorder.stop();
-    }
-
-    if (source) {
-      try { source.stop(); } catch (error) { console.warn("Audio source cleanup:", error); }
-    }
-
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-    }
-
-    if (audioContext && audioContext.state !== "closed") {
-      await audioContext.close();
-    }
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    if (source) { try { source.stop(); } catch (error) { console.warn("Audio source cleanup:", error); } }
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    if (audioContext && audioContext.state !== "closed") await audioContext.close();
   }
 }
