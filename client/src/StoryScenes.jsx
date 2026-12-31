@@ -64,11 +64,11 @@ function SectionLabel({ children }) {
 
 function Cover({ data, settings }) {
   const availableMetrics = {
-    impressions: { label: "TOTAL IMPRESSIONS", value: compact(data.impressions), code: "01" },
-    engagements: { label: "TOTAL ENGAGEMENTS", value: compact(data.engagements), code: "02" },
-    followers: { label: "TOTAL FOLLOWERS", value: compact(data.followers), code: "03" },
-    newFollowers: { label: "NEW FOLLOWERS", value: compact(data.newFollowers), code: "04" },
-    rate: { label: "ENGAGEMENT RATE", value: data.rate == null ? "—" : `${data.rate}%`, code: "05" }
+    impressions: { label: "TOTAL IMPRESSIONS", value: compact(data.impressions), code: "01", note: "IDEAS IN MOTION" },
+    engagements: { label: "TOTAL ENGAGEMENTS", value: compact(data.engagements), code: "02", note: "CONVERSATIONS STARTED" },
+    followers: { label: "TOTAL FOLLOWERS", value: compact(data.followers), code: "03", note: "COMMUNITY BUILT" },
+    newFollowers: { label: "NEW FOLLOWERS", value: compact(data.newFollowers), code: "04", note: "NEW CONNECTIONS" },
+    rate: { label: "ENGAGEMENT RATE", value: data.rate == null ? "—" : `${data.rate}%`, code: "05", note: "RESONANCE, NOT JUST REACH" }
   };
 
   const selected = (settings.metrics || ["impressions", "engagements", "followers"])
@@ -118,6 +118,7 @@ function Cover({ data, settings }) {
             </div>
             <span className="rs-metric-label">{metric.label}</span>
             <strong>{metric.value}</strong>
+            <span className="rs-metric-note">{metric.note}</span>
             <div className="rs-metric-line" />
           </div>
         )) : (
@@ -125,6 +126,10 @@ function Cover({ data, settings }) {
             SELECT YOUR ANALYTICS TO BUILD YOUR YEAR IN REVIEW.
           </div>
         )}
+      </div>
+
+      <div className="rs-cover-manifesto">
+        <span>SHOWED UP.</span><i /><span>SHARED IDEAS.</span><i /><span>MADE AN IMPACT.</span>
       </div>
 
       <div className="rs-cover-end">
