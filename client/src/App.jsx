@@ -21,6 +21,15 @@ function LinkedInIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 18.46H4.96V9.1h2.97v9.36ZM6.45 7.82a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.01 10.64h-2.96v-4.55c0-1.09-.02-2.49-1.52-2.49-1.52 0-1.75 1.19-1.75 2.41v4.63H9.27V9.1h2.84v1.28h.04c.4-.75 1.36-1.53 2.8-1.53 3 0 3.55 1.97 3.55 4.54v5.07Z"/></svg>;
 }
 
+function LinkedInBrandMark() {
+  return (
+    <svg className="linkedin-brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2" />
+      <path fill="#fff" d="M7.1 9.2H4.5v8.3h2.6V9.2ZM5.8 8.1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM19.5 12.8c0-2.5-1.3-3.8-3.2-3.8-1.5 0-2.1.8-2.5 1.3V9.2h-2.6v8.3h2.6v-4.1c0-1.1.2-2.2 1.6-2.2s1.5 1.3 1.5 2.3v4h2.6v-4.7Z" />
+    </svg>
+  );
+}
+
 function GithubIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.15 3.25 1.62.1-.73.4-1.23.72-1.51-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.61 5.24-5.1 5.52.4.35.76 1.03.76 2.08v3.36c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>;
 }
@@ -625,7 +634,7 @@ const sectionRef = useRef(null);
       <header className="topbar">
         <a className="brand" href="#">
           <span className="brand-symbol">L<span>W</span></span>
-          <span>LINKEDIN<span className="brand-light">WRAPPED</span></span>
+          <span className="brand-wordmark"><span className="brand-wordmark-line"><LinkedInBrandMark />LINKEDIN</span><span className="brand-light">WRAPPED</span></span>
         </a>
 
         <div className="edition">THE 2026 EDITION <span>●</span></div>
@@ -869,7 +878,7 @@ const sectionRef = useRef(null);
       </section>
 
       <footer className="footer">
-        <a className="footer-brand" href="#">LINKEDIN<span>WRAPPED.</span></a>
+        <a className="footer-brand" href="#"><LinkedInBrandMark /><span className="footer-wordmark">LINKEDIN<span>WRAPPED.</span></span></a>
         <span>YOUR YEAR. YOUR GROWTH. YOUR STORY.</span>
         <span>© 2026–2027 Amit Mavinakatti. All rights reserved.</span>
       </footer>
@@ -892,7 +901,7 @@ function DashboardPage() {
   return (
     <main className="dashboard-page">
       <header className="dashboard-topbar">
-        <a className="dashboard-brand" href="/">LINKEDIN<span>WRAPPED.</span></a>
+        <a className="dashboard-brand" href="/"><LinkedInBrandMark />LINKEDIN<span>WRAPPED.</span></a>
         <button
           className="dashboard-back"
           onClick={() => navigate("/")}
@@ -931,7 +940,7 @@ function DashboardPage() {
         </details>
       )}
       <footer className="footer dashboard-footer">
-        <a className="footer-brand" href="/">LINKEDIN<span>WRAPPED.</span></a>
+        <a className="footer-brand" href="/"><LinkedInBrandMark /><span className="footer-wordmark">LINKEDIN<span>WRAPPED.</span></span></a>
         <span>YOUR YEAR. YOUR GROWTH. YOUR STORY.</span>
         <span>© 2026–2027 Amit Mavinakatti. All rights reserved.</span>
       </footer>
