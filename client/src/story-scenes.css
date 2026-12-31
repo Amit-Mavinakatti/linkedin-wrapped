@@ -67,6 +67,9 @@
   letter-spacing: .13em;
 }
 .react-story-top { top: 4.1%; }
+.react-story-brand { display: inline-flex; align-items: center; gap: .55em; }
+.rs-linkedin-mark { display: inline-block; width: 1.45em; height: 1.45em; flex: 0 0 auto; vertical-align: middle; }
+.react-story-brand .rs-linkedin-mark { width: 1.45em; height: 1.45em; }
 .react-story-top span:first-child { color: var(--story-accent); }
 .react-story-top i,
 .rs-section-label > span {
