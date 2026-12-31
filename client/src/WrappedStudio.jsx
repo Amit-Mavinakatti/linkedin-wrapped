@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import StoryScene from "./StoryScenes.jsx";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -76,6 +76,7 @@ export default function WrappedStudioPage() {
   const [status, setStatus] = useState("");
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+  const exportSceneRefs = useRef({});
 
   const data = useMemo(() => ({
     impressions: Number(raw.totalImpressions || 0),
@@ -151,7 +152,7 @@ function toggleMetric(id) {
   function exportImages() {
     return runExport(
       async () => ({
-        blob: await exportImageCarousel(data, settings),
+        blob: await exportImageCarousel(data, settings, scenes.map(scene => exportSceneRefs.current[scene])),
         filename: "linkedin-wrapped-carousel.zip"
       }),
       "Your six-slide high-resolution carousel is ready."
@@ -161,7 +162,7 @@ function toggleMetric(id) {
   function exportCover() {
     return runExport(
       async () => ({
-        blob: await exportCoverPng(data, settings),
+        blob: await exportCoverPng(data, settings, exportSceneRefs.current.cover),
         filename: "linkedin-wrapped-cover.png"
       }),
       "Your high-resolution cover image is ready."
@@ -171,7 +172,7 @@ function toggleMetric(id) {
   function exportGif() {
     return runExport(
       async () => ({
-        blob: await exportAnimatedGif(data, settings),
+        blob: await exportAnimatedGif(data, settings, scenes.map(scene => exportSceneRefs.current[scene])),
         filename: "linkedin-wrapped-story.gif"
       }),
       "Your animated story GIF is ready."
@@ -181,7 +182,7 @@ function toggleMetric(id) {
   function exportVideo() {
     return runExport(
       async () => {
-        const result = await exportStoryVideo(data, settings, setProgress);
+        const result = await exportStoryVideo(data, settings, setProgress, scenes.map(scene => exportSceneRefs.current[scene]));
         return {
           blob: result.blob,
           filename: `linkedin-wrapped-story.${result.extension}`
@@ -337,6 +338,16 @@ function toggleMetric(id) {
           <motion.div className="editor-canvas-wrap" layout>
             <StoryScene scene={scenes.includes(previewScene) ? previewScene : scenes[0]} data={data} settings={settings} index={Math.max(0, scenes.indexOf(previewScene))} total={scenes.length} />
           </motion.div>
+
+          <div className="story-export-stage" aria-hidden="true" style={{ position: "fixed", left: "-20000px", top: 0, width: 1200, pointerEvents: "none", zIndex: -1 }}>
+            {scenes.map((scene, index) => (
+              <div key={scene} style={{ width: 1200, height: 1500 }}>
+                <div ref={node => { exportSceneRefs.current[scene] = node; }}>
+                  <StoryScene scene={scene} data={data} settings={settings} index={index} total={scenes.length} />
+                </div>
+              </div>
+            ))}
+          </div>
 
           <div className="editor-export-panel">
             <span className="studio-eyebrow">CHOOSE YOUR FINAL FORMAT</span>
