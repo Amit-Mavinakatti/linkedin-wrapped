@@ -1,5 +1,14 @@
 
 
+function LinkedInBrandMark() {
+  return (
+    <svg className="rs-linkedin-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2" />
+      <path fill="#fff" d="M7.1 9.2H4.5v8.3h2.6V9.2ZM5.8 8.1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM19.5 12.8c0-2.5-1.3-3.8-3.2-3.8-1.5 0-2.1.8-2.5 1.3V9.2h-2.6v8.3h2.6v-4.1c0-1.1.2-2.2 1.6-2.2s1.5 1.3 1.5 2.3v4h2.6v-4.7Z" />
+    </svg>
+  );
+}
+
 const THEMES = {
   editorial: { bg: "#101713", panel: "#1b2921", accent: "#d9ff68", second: "#8bd3a5", ink: "#f5f4e9", muted: "#9eafa3" },
   midnight: { bg: "#111020", panel: "#211d3a", accent: "#b8a6ff", second: "#6bd6ed", ink: "#f8f5ff", muted: "#aaa5c8" },
@@ -42,7 +51,7 @@ function SceneFrame({ scene, index, total, settings, children }) {
       <div className="story-glow story-glow-two" />
 
       <header className="react-story-top">
-        <span><i /> LINKEDIN WRAPPED / 2026</span>
+        <span className="react-story-brand"><i /><LinkedInBrandMark /> LINKEDIN WRAPPED / 2026</span>
         <span>EDITION_2026</span>
       </header>
 
@@ -89,7 +98,7 @@ function Cover({ data, settings }) {
       </div>
 
       <div className="rs-cover-title">
-        <span>LINKEDIN</span>
+        <span className="rs-cover-linkedin"><LinkedInBrandMark />LINKEDIN</span>
         <strong>WRAPPED<span>®</span></strong>
         <div className="rs-cover-edition">YOUR 2026 PROFESSIONAL STORY</div>
       </div>
