@@ -149,6 +149,85 @@ function classifyWorksheet(sheetName, headers) {
     evidence: best.evidence
   };
 }
+const recentVisitNotifications = new Map();
+const VISIT_COOLDOWN_MS = 5000;
+
+app.post("/api/visit", async (req, res) => {
+  try {
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.VISIT_FROM_EMAIL || "onboarding@resend.dev";
+    const to = process.env.VISIT_TO_EMAIL;
+
+    if (!apiKey || !to) {
+      return res.status(503).json({ success: false, message: "Visit email notifications are not configured." });
+    }
+
+    const userAgent = String(req.get("user-agent") || "");
+    if (!userAgent || /bot|crawler|spider|preview|headless|facebookexternalhit|slackbot|discordbot/i.test(userAgent)) {
+      return res.status(204).end();
+    }
+
+    const ip = req.ip || req.socket.remoteAddress || "unknown";
+    const now = Date.now();
+    const lastSent = recentVisitNotifications.get(ip) || 0;
+    if (now - lastSent < VISIT_COOLDOWN_MS) {
+      return res.status(429).json({ success: false, message: "Visit notification temporarily rate-limited." });
+    }
+
+    const page = typeof req.body?.page === "string"
+      ? req.body.page.slice(0, 160).replace(/[<>]/g, "")
+      : "/";
+    const referrer = typeof req.body?.referrer === "string"
+      ? req.body.referrer.slice(0, 300).replace(/[<>]/g, "")
+      : "Direct / unavailable";
+    const visitedAt = new Date().toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      dateStyle: "medium",
+      timeStyle: "medium"
+    });
+
+    const emailResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        subject: "A new visit to LinkedIn Wrapped",
+        text: [
+          "Someone visited LinkedIn Wrapped.",
+          "",
+          `Time (IST): ${visitedAt}`,
+          `Page: ${page}`,
+          `Referrer: ${referrer}`,
+          "",
+          "No visitor name, email address, or precise location is collected by this notification."
+        ].join("\\n")
+      })
+    });
+
+    const emailResult = await emailResponse.json().catch(() => ({}));
+    if (!emailResponse.ok) {
+      console.error("Visit notification email failed:", emailResponse.status, emailResult);
+      return res.status(502).json({ success: false, message: "Could not send visit notification." });
+    }
+
+    recentVisitNotifications.set(ip, now);
+    if (recentVisitNotifications.size > 2000) {
+      for (const [key, timestamp] of recentVisitNotifications) {
+        if (now - timestamp > 60000) recentVisitNotifications.delete(key);
+      }
+    }
+
+    return res.status(202).json({ success: true });
+  } catch (error) {
+    console.error("Visit notification error:", error.message);
+    return res.status(500).json({ success: false });
+  }
+});
+
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
