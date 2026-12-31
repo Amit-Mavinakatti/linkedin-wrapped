@@ -233,7 +233,7 @@ function toggleMetric(id) {
         <button className="studio-back" onClick={() => navigate("/")}>
           <ArrowLeft size={18} /> Back
         </button>
-        <div className="studio-brand"><Sparkles size={19} /> LINKEDIN WRAPPED</div>
+        <div className="studio-brand"><svg className="studio-linkedin-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2" /><path fill="#fff" d="M7.1 9.2H4.5v8.3h2.6V9.2ZM5.8 8.1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM19.5 12.8c0-2.5-1.3-3.8-3.2-3.8-1.5 0-2.1.8-2.5 1.3V9.2h-2.6v8.3h2.6v-4.1c0-1.1.2-2.2 1.6-2.2s1.5 1.3 1.5 2.3v4h2.6v-4.7Z" /></svg> LINKEDIN WRAPPED</div>
         <span className="studio-year">STORY PRODUCTION STUDIO</span>
       </header>
 
