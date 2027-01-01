@@ -231,13 +231,12 @@ function toggleMetric(id) {
   const currentIndex = Math.max(0, scenes.indexOf(previewScene));
 
   useEffect(() => {
-    if (!isPlaying || !cinematicMode || currentIndex >= scenes.length - 1) {
-      if (currentIndex >= scenes.length - 1) setIsPlaying(false);
-      return undefined;
-    }
+    if (!isPlaying || !cinematicMode || currentIndex >= scenes.length - 1) return undefined;
 
     const timer = window.setTimeout(() => {
-      setPreviewScene(scenes[currentIndex + 1]);
+      const nextIndex = currentIndex + 1;
+      setPreviewScene(scenes[nextIndex]);
+      if (nextIndex >= scenes.length - 1) setIsPlaying(false);
     }, 5200);
 
     return () => window.clearTimeout(timer);
@@ -267,7 +266,7 @@ function toggleMetric(id) {
   function startCinematicExperience() {
     if (currentIndex >= scenes.length - 1) setPreviewScene(scenes[0]);
     setCinematicMode(true);
-    setIsPlaying(true);
+    setIsPlaying(scenes.length > 1);
   }
 
   function closeCinematicExperience() {
@@ -357,7 +356,7 @@ function toggleMetric(id) {
                   if (isPlaying) setIsPlaying(false);
                   else if (currentIndex >= scenes.length - 1) {
                     setPreviewScene(scenes[0]);
-                    setIsPlaying(true);
+                    setIsPlaying(scenes.length > 1);
                   } else setIsPlaying(true);
                 }}
                 aria-label={isPlaying ? "Pause story" : "Play story"}
