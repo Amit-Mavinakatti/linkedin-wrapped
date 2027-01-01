@@ -308,7 +308,7 @@ function toggleMetric(id) {
               {scenes.map((scene, index) => (
                 <button
                   key={scene}
-                  className={`cinematic-progress-segment ${index <= currentIndex ? "complete" : ""} ${index === currentIndex && isPlaying ? "current" : ""}`}
+                  className={`cinematic-progress-segment ${index < currentIndex ? "complete" : ""} ${index === currentIndex ? (isPlaying ? "current playing" : "current") : ""}`}
                   onClick={() => { setPreviewScene(scene); setIsPlaying(false); }}
                   aria-label={`Go to scene ${index + 1}: ${STORY_SCENES.find(item => item.id === scene)?.label || scene}`}
                 >
