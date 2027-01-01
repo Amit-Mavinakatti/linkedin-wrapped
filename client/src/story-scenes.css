@@ -705,11 +705,11 @@
 }
 .cinematic-progress-segment.complete span { width: 100%; }
 .cinematic-progress-segment.current span {
+  width: 0;
   box-shadow: 0 0 12px rgba(199,255,89,.7);
 }
-.cinematic-progress-segment.current:not(.complete) span {
-  width: 45%;
-  animation: cinematicProgress 5.2s linear infinite;
+.cinematic-progress-segment.current.playing span {
+  animation: cinematicProgress 5.2s linear forwards;
 }
 .cinematic-stage-meta {
   display: grid;
