@@ -1,11 +1,12 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import StoryScene from "./StoryScenes.jsx";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft, Download, Image as ImageIcon, Film, Repeat2,
   Share2, Sparkles, Copy, Check, Palette, Eye, Type,
-  BarChart3, LayoutTemplate, ChevronLeft, ChevronRight
+  BarChart3, LayoutTemplate, ChevronLeft, ChevronRight, Play, Pause,
+  Maximize2, Minimize2
 } from "lucide-react";
 
 import {
@@ -72,6 +73,8 @@ export default function WrappedStudioPage() {
   const [sections, setSections] = useState(["intro", "metrics", "highlight", "closing"]);
   const [format, setFormat] = useState("image");
   const [previewScene, setPreviewScene] = useState("cover");
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [cinematicMode, setCinematicMode] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [progress, setProgress] = useState(0);
@@ -227,6 +230,51 @@ function toggleMetric(id) {
 
   const currentIndex = Math.max(0, scenes.indexOf(previewScene));
 
+  useEffect(() => {
+    if (!isPlaying || !cinematicMode || currentIndex >= scenes.length - 1) {
+      if (currentIndex >= scenes.length - 1) setIsPlaying(false);
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => {
+      setPreviewScene(scenes[currentIndex + 1]);
+    }, 5200);
+
+    return () => window.clearTimeout(timer);
+  }, [isPlaying, cinematicMode, currentIndex, scenes]);
+
+  useEffect(() => {
+    if (!cinematicMode) return undefined;
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setIsPlaying(false);
+        setCinematicMode(false);
+      } else if (event.key === "ArrowRight") {
+        setIsPlaying(false);
+        setPreviewScene(current => scenes[Math.min(scenes.length - 1, scenes.indexOf(current) + 1)]);
+      } else if (event.key === "ArrowLeft") {
+        setIsPlaying(false);
+        setPreviewScene(current => scenes[Math.max(0, scenes.indexOf(current) - 1)]);
+      } else if (event.code === "Space" && event.target === document.body) {
+        event.preventDefault();
+        setIsPlaying(current => !current);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [cinematicMode, scenes]);
+
+  function startCinematicExperience() {
+    if (currentIndex >= scenes.length - 1) setPreviewScene(scenes[0]);
+    setCinematicMode(true);
+    setIsPlaying(true);
+  }
+
+  function closeCinematicExperience() {
+    setIsPlaying(false);
+    setCinematicMode(false);
+  }
+
   return (
     <main className="wrapped-studio editor-page">
       <header className="studio-header">
@@ -236,6 +284,98 @@ function toggleMetric(id) {
         <div className="studio-brand"><svg className="studio-linkedin-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2" /><path fill="#fff" d="M7.1 9.2H4.5v8.3h2.6V9.2ZM5.8 8.1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM19.5 12.8c0-2.5-1.3-3.8-3.2-3.8-1.5 0-2.1.8-2.5 1.3V9.2h-2.6v8.3h2.6v-4.1c0-1.1.2-2.2 1.6-2.2s1.5 1.3 1.5 2.3v4h2.6v-4.7Z" /></svg> LINKEDIN WRAPPED</div>
         <span className="studio-year">STORY PRODUCTION STUDIO</span>
       </header>
+
+      <AnimatePresence>
+        {cinematicMode && (
+          <motion.section
+            className="cinematic-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Cinematic LinkedIn Wrapped experience"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <div className="cinematic-topbar">
+              <div className="cinematic-brand"><Sparkles size={17} /> YOUR 2026, IN MOTION</div>
+              <button className="cinematic-close" onClick={closeCinematicExperience} aria-label="Exit cinematic experience">
+                <Minimize2 size={18} /> EXIT <span>ESC</span>
+              </button>
+            </div>
+
+            <div className="cinematic-progress" aria-label={`Scene ${currentIndex + 1} of ${scenes.length}`}>
+              {scenes.map((scene, index) => (
+                <button
+                  key={scene}
+                  className={`cinematic-progress-segment ${index <= currentIndex ? "complete" : ""} ${index === currentIndex && isPlaying ? "current" : ""}`}
+                  onClick={() => { setPreviewScene(scene); setIsPlaying(false); }}
+                  aria-label={`Go to scene ${index + 1}: ${STORY_SCENES.find(item => item.id === scene)?.label || scene}`}
+                >
+                  <span />
+                </button>
+              ))}
+            </div>
+
+            <div className="cinematic-stage-meta">
+              <span>CHAPTER {String(currentIndex + 1).padStart(2, "0")} / {String(scenes.length).padStart(2, "0")}</span>
+              <strong>{STORY_SCENES.find(item => item.id === scenes[currentIndex])?.label || scenes[currentIndex]}</strong>
+              <span>{isPlaying ? "NOW PLAYING" : "PAUSED / EXPLORE AT YOUR PACE"}</span>
+            </div>
+
+            <div className="cinematic-stage">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  className="cinematic-scene"
+                  key={scenes[currentIndex]}
+                  initial={{ opacity: 0, y: 24, scale: 0.975, filter: "blur(8px)" }}
+                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -18, scale: 1.015, filter: "blur(5px)" }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <StoryScene
+                    scene={scenes[currentIndex]}
+                    data={data}
+                    settings={settings}
+                    index={currentIndex}
+                    total={scenes.length}
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="cinematic-controls">
+              <button
+                className="cinematic-control-button"
+                onClick={() => { setIsPlaying(false); setPreviewScene(scenes[Math.max(0, currentIndex - 1)]); }}
+                disabled={currentIndex === 0}
+                aria-label="Previous scene"
+              ><ChevronLeft size={19} /></button>
+              <button
+                className="cinematic-play-button"
+                onClick={() => {
+                  if (isPlaying) setIsPlaying(false);
+                  else if (currentIndex >= scenes.length - 1) {
+                    setPreviewScene(scenes[0]);
+                    setIsPlaying(true);
+                  } else setIsPlaying(true);
+                }}
+                aria-label={isPlaying ? "Pause story" : "Play story"}
+              >
+                {isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
+                {isPlaying ? "PAUSE EXPERIENCE" : currentIndex >= scenes.length - 1 ? "REPLAY YOUR STORY" : "RESUME EXPERIENCE"}
+              </button>
+              <button
+                className="cinematic-control-button"
+                onClick={() => { setIsPlaying(false); setPreviewScene(scenes[Math.min(scenes.length - 1, currentIndex + 1)]); }}
+                disabled={currentIndex === scenes.length - 1}
+                aria-label="Next scene"
+              ><ChevronRight size={19} /></button>
+            </div>
+            <p className="cinematic-hint">Use ← → to navigate · SPACE to play or pause · ESC to exit</p>
+          </motion.section>
+        )}
+      </AnimatePresence>
 
       <section className="editor-heading">
         <div>
@@ -305,7 +445,12 @@ function toggleMetric(id) {
         <div className="editor-main">
           <div className="editor-preview-heading">
             <div><Eye size={17} /><strong>SCENE PREVIEW</strong></div>
-            <span>{String(currentIndex + 1).padStart(2, "0")} / {String(scenes.length).padStart(2, "0")}</span>
+            <div className="editor-preview-actions">
+              <span>{String(currentIndex + 1).padStart(2, "0")} / {String(scenes.length).padStart(2, "0")}</span>
+              <button className="cinematic-launch-button" onClick={startCinematicExperience}>
+                <Play size={14} fill="currentColor" /> PLAY FULL STORY <Maximize2 size={13} />
+              </button>
+            </div>
           </div>
 
           <div className="story-scene-picker">
